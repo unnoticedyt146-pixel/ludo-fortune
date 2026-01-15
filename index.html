@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo Fortune</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f0f4f7; margin:0; padding:0; text-align:center; }
+    h1 { color: #2c3e50; margin-top: 20px; }
+    #board { margin: 20px auto; width: 300px; height: 300px; background: #fff; border: 3px solid #2c3e50; border-radius: 15px; display:flex; align-items:center; justify-content:center; font-size:24px; }
+    #dice { margin: 20px; padding: 20px; font-size:24px; background: #3498db; color:white; border:none; border-radius:10px; cursor:pointer; }
+    #wallet { margin: 20px auto; width: 90%; max-width: 400px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align:left; }
+    #wallet h2 { margin-top:0; color:#e67e22; }
+    #wallet p { font-size:18px; margin:5px 0; }
+    #history { list-style: none; padding-left:0; max-height:150px; overflow-y:auto; }
+    #history li { background:#ecf0f1; padding:5px; margin-bottom:5px; border-radius:5px; }
+    #coins, #dollars { font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>Ludo Fortune</h1>
+
+<div id="board">🎲 Roll Dice!</div>
+<button id="dice">Roll Dice</button>
+
+<div id="wallet">
+  <h2>Wallet</h2>
+  <p>Total Coins: <span id="coins">0</span></p>
+  <p>Balance: $<span id="dollars">0</span> (virtual)</p>
+  <h3>Win History:</h3>
+  <ul id="history"></ul>
+</div>
+
+<script>
+    // Wallet & History
+    let coins = 0;
+    let dollars = 0;
+    let history = [];
+
+    const diceBtn = document.getElementById('dice');
+    const board = document.getElementById('board');
+    const coinsText = document.getElementById('coins');
+    const dollarsText = document.getElementById('dollars');
+    const historyElem = document.getElementById('history');
+
+    // Roll Dice Function
+    diceBtn.addEventListener('click', function(){
+        let roll = Math.floor(Math.random()*6) + 1;
+        board.innerText = "🎲 You rolled: " + roll;
+
+        // Simple win condition: roll 6 -> win coins
+        if(roll === 6){
+            let winCoins = 10;
+            let winDollars = 5;
+            coins += winCoins;
+            dollars += winDollars;
+            history.push(`Won $${winDollars} & ${winCoins} coins - ${new Date().toLocaleTimeString()}`);
+            updateWallet();
+        }
+    });
+
+    function updateWallet(){
+        coinsText.innerText = coins;
+        dollarsText.innerText = dollars;
+        historyElem.innerHTML = "";
+        history.forEach(entry => {
+            let li = document.createElement('li');
+            li.innerText = entry;
+            historyElem.appendChild(li);
+        });
+    }
+
+</script>
+
+</body>
+</html>
